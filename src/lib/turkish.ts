@@ -31,3 +31,18 @@ export const flipFirst = (word: string) =>
 
 /** Equal ignoring case (Turkish rules) and surrounding space. */
 export const same = (a: string, b: string) => lower(a.trim()) === lower(b.trim());
+
+/**
+ * The possessive (3rd person) suffix for a number as it's read aloud, after an apostrophe:
+ * %13'ü (on üçü), %20'si (yirmisi), %40'ı (kırkı), %100'ü (yüzü).
+ */
+const ONES = ['', 'i', 'si', 'ü', 'ü', 'i', 'sı', 'si', 'i', 'u']; // bir iki üç dört beş altı yedi sekiz dokuz
+const TENS = ['', 'u', 'si', 'u', 'ı', 'si', 'ı', 'i', 'i', 'ı']; // on yirmi otuz kırk elli altmış yetmiş seksen doksan
+export const numberPossessive = (n: number): string => {
+  n = Math.abs(Math.trunc(n));
+  if (n === 0) return 'ı'; // sıfırı
+  if (n % 10) return ONES[n % 10];
+  if (n % 100) return TENS[(n % 100) / 10];
+  if (n % 1000) return 'ü'; // yüzü
+  return 'i'; // bini
+};

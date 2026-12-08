@@ -42,14 +42,16 @@ describe('unitSession', () => {
 });
 
 describe('other sessions', () => {
-  it('ruleSession: the card and up to 8 questions on the rule', () => {
+  it('ruleSession: up to 8 questions on the rule, no card first', () => {
     const steps = ruleSession(CONTENT, 'C21', seeded(1))!;
-    expect(steps[0]).toEqual({ type: 'LEARN', rule: 'C21' });
-    expect(questions(steps).length).toBeGreaterThanOrEqual(6);
+    expect(steps.some(s => s.type === 'LEARN')).toBe(false);
+    expect(steps.length).toBeGreaterThanOrEqual(6);
+    expect(steps.length).toBeLessThanOrEqual(8);
     noRepeats(steps);
   });
-  it('ruleSession: only the card for a card-only rule', () => {
-    expect(ruleSession(CONTENT, 'D', seeded(1))).toEqual([{ type: 'LEARN', rule: 'D' }]);
+  it('ruleSession: null for a card-only rule or a rule without sentences', () => {
+    expect(ruleSession(CONTENT, 'D', seeded(1))).toBeNull();
+    expect(ruleSession(CONTENT, 'C9', seeded(1))).toBeNull();
   });
   it('mixedReview: null without answers, else on the weakest rules', () => {
     expect(mixedReview(CONTENT, learner(), seeded(1))).toBeNull();

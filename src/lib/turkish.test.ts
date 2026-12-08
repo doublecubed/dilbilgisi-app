@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { flipFirst, isCapitalized, isLowercased, same, upperFirst } from './turkish.ts';
+import { flipFirst, isCapitalized, isLowercased, numberPossessive, same, upperFirst } from './turkish.ts';
 
 describe('turkish casing', () => {
   it('flips only the first letter, Turkish style', () => {
@@ -25,5 +25,12 @@ describe('turkish casing', () => {
     expect(same('İSTANBUL', 'istanbul')).toBe(true);
     expect(same('ISPARTA', 'ısparta')).toBe(true);
     expect(upperFirst('iğdır')).toBe('İğdır');
+  });
+});
+
+describe('numberPossessive', () => {
+  it('follows how the number is read', () => {
+    const cases: [number, string][] = [[0, 'ı'], [1, 'i'], [2, 'si'], [3, 'ü'], [6, 'sı'], [9, 'u'], [10, 'u'], [13, 'ü'], [20, 'si'], [25, 'i'], [40, 'ı'], [50, 'si'], [60, 'ı'], [67, 'si'], [80, 'i'], [90, 'ı'], [100, 'ü'], [1000, 'i']];
+    for (const [n, s] of cases) expect(`${n}'${numberPossessive(n)}`).toBe(`${n}'${s}`);
   });
 });

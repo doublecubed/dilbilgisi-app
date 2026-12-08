@@ -140,7 +140,7 @@ Ana sayfa (konular)
  └─ Konu: Büyük Harfler
      ├─ Yol (path): Ünite 1 … Ünite 7, then "Karma tekrar" and "LGS denemesi"
      │    each unit = Kural kartları (new rules) → ~10 mixed questions → sonuç
-     ├─ Kurallar   (list of rules, tap → rule page with examples and your accuracy)
+     ├─ Kurallar   (list of rules; the rule reader: arrows/swipe on top to read on, "Bu kuralı çalış" at the bottom to practise that rule)
      ├─ Pratik     (Hatalarım · Zayıf kurallar · Hız turu · Kartlar · LGS denemesi)
      └─ İlerleme   (per-rule accuracy)
 ```

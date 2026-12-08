@@ -139,15 +139,16 @@ export const unitSession = (content: TopicContent, unit: number, learner: Learne
   return questions.length || learn.length ? [...learn, ...questions] : null;
 };
 
-/** One rule: its card, then up to 8 questions on it. */
+/**
+ * One rule's questions (up to 8), started from the rule reader. No rule card first: the student has
+ * just read it there. Null when the rule has no sentences yet, or is card-only.
+ */
 export const ruleSession = (content: TopicContent, rule: RuleId, rng: Rng): Step[] | null => {
   const r = content.rules.find(x => x.id === rule);
-  if (!r) return null;
-  const learn: Step = { type: 'LEARN', rule };
-  if (r.cardOnly) return [learn];
+  if (!r || r.cardOnly) return null;
   const kinds: Question['type'][] = ['TRUE_FALSE', 'FIND_ERROR', 'UPPER_LOWER', 'WHY_CAPITAL', 'LGS', 'FIND_ERROR', 'TRUE_FALSE', 'UPPER_LOWER'];
   const qs = build(content, kinds, targetsOf(content, [rule], rng), content.sentences, rng);
-  return [learn, ...qs];
+  return qs.length ? qs : null;
 };
 
 /** Karma tekrar: 12 questions on the five weakest rules answered so far. */

@@ -97,7 +97,7 @@ const TopicView: React.FC = () => {
         <Link to={`/konu/${topicId}/kurallar`} className={tile}>
           <Icon name="menu_book" className="text-green-ink" />
           <span className="text-[15px] font-extrabold leading-tight">Kurallar</span>
-          <span className="text-xs text-muted">{content.rules.length} kural</span>
+          <span className="text-xs text-muted">{content.rules.length} kural · oku ve çalış</span>
         </Link>
         <Link to={`/konu/${topicId}/ilerleme`} className={`${tile} col-span-2`}>
           <span className="flex items-center gap-2"><Icon name="insights" className="text-green-ink" /><span className="text-[15px] font-extrabold">İlerleme</span></span>

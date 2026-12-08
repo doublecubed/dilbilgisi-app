@@ -1,13 +1,48 @@
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router';
-import { accuracy, stageOf, topicProgress } from '../services/progress.ts';
+import { stageOf, topicProgress } from '../services/progress.ts';
 import { topicContent, topicInfo } from '../topics/registry.ts';
 import { useApp } from './AppContext.tsx';
-import { Example } from './Sentence.tsx';
+import { readingPlace } from './readingPlace.ts';
 import { BackButton, Icon, PageHeader, Screen, StageTag, Tag, card } from './ui.tsx';
 
-/** All rules of a topic, by unit (after mockup "Sozluk"). */
-export const RulesView: React.FC = () => {
+/** All rules of a topic, by unit (after mockup "Sozluk"), with the way into the reader on top. */
+/** "Kuralları oku": the reader from the first rule, or from where the student stopped. */
+const ReadCard: React.FC<{ topicId: string }> = ({ topicId }) => {
+  const content = topicContent(topicId)!;
+  const placeId = readingPlace(topicId);
+  const place = content.rules.find(r => r.id === placeId);
+  const first = content.rules[0];
+  const placeIndex = place ? content.rules.indexOf(place) : -1;
+  const url = (id: string) => `/konu/${topicId}/kural/${encodeURIComponent(id)}`;
+  return (
+    <section className="bg-panel rounded-3xl p-5 text-white flex flex-col gap-3">
+      <p className="text-[11px] font-extrabold tracking-[0.1em] text-primary">KURALLARI OKU</p>
+      <h2 className="text-[20px] font-extrabold tracking-tight leading-tight">{content.rules.length} kural, sırayla, soru olmadan</h2>
+      {place && placeIndex > 0 ? (
+        <p className="text-[13px] text-[#B9C7BE]">Kaldığın yer: <b className="text-white">{placeIndex + 1}/{content.rules.length} · {place.short}</b></p>
+      ) : (
+        <p className="text-[13px] text-[#B9C7BE]">Oklarla ya da kaydırarak ilerle. Bir kuralı çalışmak istersen kartın altındaki düğmeye dokun.</p>
+      )}
+      {place && placeIndex > 0 ? (
+        <div className="grid grid-cols-[1fr_auto] gap-2">
+          <Link to={url(place.id)} className="h-[52px] rounded-2xl bg-primary text-panel font-extrabold text-[15px] flex items-center justify-center gap-2 px-3">
+            <Icon name="play_arrow" fill /> Devam et
+          </Link>
+          <Link to={url(first.id)} aria-label="Baştan başla" className="h-[52px] px-4 rounded-2xl bg-white/10 font-bold text-[15px] flex items-center justify-center gap-1.5">
+            <Icon name="restart_alt" className="text-[20px]!" /> Baştan
+          </Link>
+        </div>
+      ) : (
+        <Link to={url(first.id)} className="h-[52px] rounded-2xl bg-primary text-panel font-extrabold text-base flex items-center justify-center gap-2">
+          <Icon name="play_arrow" fill /> Okumaya başla
+        </Link>
+      )}
+    </section>
+  );
+};
+
+const RulesView: React.FC = () => {
   const { topicId = '' } = useParams();
   const { progress, goBack } = useApp();
   const content = topicContent(topicId);
@@ -16,6 +51,7 @@ export const RulesView: React.FC = () => {
   return (
     <Screen>
       <PageHeader kicker={topicInfo(topicId)?.name ?? ''} title="Kurallar"><BackButton onClick={goBack} /></PageHeader>
+      <ReadCard topicId={topicId} />
       {content.units.map(u => (
         <section key={u.n} className="flex flex-col gap-2">
           <h2 className="mt-2 text-[13px] font-extrabold tracking-wider text-muted">{u.n}. {u.title.toLocaleUpperCase('tr-TR')}</h2>
@@ -38,52 +74,4 @@ export const RulesView: React.FC = () => {
   );
 };
 
-/** One rule (after mockup "Madde"): explanation, examples, the trap, the student's record. */
-export const RuleView: React.FC = () => {
-  const { topicId = '', ruleId = '' } = useParams();
-  const { progress, startRule, goBack } = useApp();
-  const content = topicContent(topicId);
-  const rule = content?.rules.find(r => r.id === ruleId);
-  if (!content || !rule) return <Navigate to="/" replace />;
-  const rec = topicProgress(progress, topicId).rules[rule.id];
-  const acc = accuracy(rec);
-  const unit = content.units.find(u => u.n === rule.unit);
-  return (
-    <Screen>
-      <header className="flex items-center gap-3">
-        <BackButton onClick={goBack} />
-        <p className="text-xs font-bold tracking-[0.08em] uppercase text-muted">Kural {rule.id} · {unit?.n}. {unit?.title}</p>
-      </header>
-      <section className={`${card} rounded-3xl p-6 flex flex-col gap-4`}>
-        <div className="flex gap-2 flex-wrap">
-          <Tag>{rule.short.toLocaleUpperCase('tr-TR')}</Tag>
-          {rule.level === 'ileri' && <Tag tone="gold">İLERİ</Tag>}
-          {!rule.cardOnly && <StageTag stage={stageOf(rec)} />}
-        </div>
-        <h1 className="text-2xl font-extrabold tracking-tight leading-snug">{rule.title}</h1>
-        <p className="text-base leading-relaxed text-zinc-700">{rule.explanation}</p>
-        <div className="pt-4 border-t border-line flex flex-col gap-2">
-          <p className="text-[11px] font-extrabold tracking-wider text-muted">ÖRNEKLER</p>
-          {rule.examples.map((ex, i) => <Example key={i} markup={ex} className="text-lg leading-relaxed" />)}
-        </div>
-        {rule.pitfall && (
-          <div className="rounded-2xl bg-wrong-soft border border-orange-200 p-4 flex flex-col gap-2">
-            <p className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-wider text-wrong-ink"><Icon name="warning" className="text-[16px]!" /> DİKKAT</p>
-            <p className="text-sm leading-snug text-orange-950">{rule.pitfall.text}</p>
-            {rule.pitfall.examples.map((ex, i) => <Example key={i} markup={ex} className="text-base leading-relaxed" />)}
-          </div>
-        )}
-      </section>
-      {!rule.cardOnly && (
-        <>
-          <p className="text-sm text-muted text-center">
-            {rec ? `Son ${rec.recent.length} cevabının %${Math.round((acc ?? 0) * 100)}'i doğru (toplam ${rec.attempts} cevap).` : 'Bu kuralla ilgili henüz soru çözmedin.'}
-          </p>
-          <button onClick={() => startRule(topicId, rule.id)} className="h-14 rounded-2xl bg-panel text-white font-extrabold text-base flex items-center justify-center gap-2">
-            <Icon name="play_arrow" fill /> Bu kuralı çalış
-          </button>
-        </>
-      )}
-    </Screen>
-  );
-};
+export default RulesView;

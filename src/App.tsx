@@ -10,7 +10,8 @@ import { topicContent } from './topics/registry.ts';
 import { AppContext, type AppContextValue } from './components/AppContext.tsx';
 import HomeView from './components/HomeView.tsx';
 import TopicView from './components/TopicView.tsx';
-import { RulesView, RuleView } from './components/RulesView.tsx';
+import RulesView from './components/RulesView.tsx';
+import RuleReader from './components/RuleReader.tsx';
 import ProgressView from './components/ProgressView.tsx';
 import SessionView, { type SessionSummary } from './components/session/SessionView.tsx';
 import ResultView from './components/ResultView.tsx';
@@ -104,7 +105,7 @@ const App: React.FC = () => {
           <Route index element={<HomeView />} />
           <Route path="konu/:topicId" element={<TopicView />} />
           <Route path="konu/:topicId/kurallar" element={<RulesView />} />
-          <Route path="konu/:topicId/kural/:ruleId" element={<RuleView />} />
+          <Route path="konu/:topicId/kural/:ruleId" element={<RuleReader />} />
           <Route path="konu/:topicId/ilerleme" element={<ProgressView />} />
           <Route path="oturum" element={session ? (
             <SessionView
