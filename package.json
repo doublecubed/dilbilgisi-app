@@ -11,7 +11,8 @@
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "content:build": "node scripts/build-content.ts",
-    "content:review": "node scripts/review-content.ts"
+    "content:review": "node scripts/review-content.ts",
+    "sources:tdk": "node scripts/fetch-tdk-guide.ts"
   },
   "dependencies": {
     "react": "^19.2.4",

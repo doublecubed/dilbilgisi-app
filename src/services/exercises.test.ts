@@ -59,6 +59,17 @@ describe('Neden büyük', () => {
     const confusers = CONTENT.rules.find(r => r.id === 'C14')!.confusers;
     expect(q.options.filter(o => o !== 'C14').sort()).toEqual([...confusers].sort());
   });
+  it('never offers a rule that overlaps the answer', () => {
+    const rules = CONTENT.rules.map(r => r.id === 'C14' ? { ...r, confusers: ['C13'], overlaps: ['C15', 'C16'] } : r);
+    const t = allTargets.find(t => ruleOf(t) === 'C14' && markOf(t).cap)!;
+    for (let seed = 1; seed <= 20; seed++) {
+      const q = whyCapital({ ...CONTENT, rules }, t, seeded(seed));
+      if (q?.type !== 'WHY_CAPITAL') throw new Error('no question');
+      expect(q.options).toContain('C14');
+      expect(q.options).not.toContain('C15');
+      expect(q.options).not.toContain('C16');
+    }
+  });
 });
 
 describe('LGS sorusu', () => {

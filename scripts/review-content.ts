@@ -26,7 +26,7 @@ for (const topic of TOPICS) {
   const unitTitle = new Map(units.map(u => [u.n, u.title]));
 
   if (what === 'rules') {
-    const header = ['id', 'unite', 'duzey', 'kisa_ad', 'kural', 'aciklama', 'ornekler', 'uyari', 'uyari_ornekleri', 'karistirilan', 'karar', 'duzeltme', 'yorum'];
+    const header = ['id', 'unite', 'duzey', 'kisa_ad', 'kural', 'aciklama', 'ornekler', 'uyari', 'uyari_ornekleri', 'karistirilan', 'ortusen', 'karar', 'duzeltme', 'yorum'];
     const rows = rules.map(r => ({
       id: r.id,
       unite: `${r.unit}. ${unitTitle.get(r.unit)}`,
@@ -38,6 +38,7 @@ for (const topic of TOPICS) {
       uyari: r.pitfall?.text ?? '',
       uyari_ornekleri: (r.pitfall?.examples ?? []).map(e => `${render(parse(e))}   [${describeMarks(e, byId)}]`).join('\n'),
       karistirilan: r.confusers.map(c => `${c} ${byId.get(c)?.short}`).join('; '),
+      ortusen: (r.overlaps ?? []).map(c => `${c} ${byId.get(c)?.short}`).join('; '),
     }));
     const out = path.join(outDir, 'rules_review.csv');
     writeFileSync(out, toCsv(header, rows));

@@ -24,6 +24,11 @@ export interface Rule {
   pitfall?: { text: string; examples: string[] };
   /** Rules students mix this one up with: the preferred wrong options in "Neden büyük?". */
   confusers: RuleId[];
+  /**
+   * Rules that can also be true of this rule's words (a quoted sentence also starts a sentence, so
+   * A1 is true of an A2 word). Never offered as wrong options in "Neden büyük?".
+   */
+  overlaps?: RuleId[];
   /** Taught on its rule card only; no practice sentences (signs, headings, captions). */
   cardOnly?: boolean;
 }

@@ -97,7 +97,8 @@ export const upperLower = (target: Target): Question => ({ type: 'UPPER_LOWER', 
 
 /**
  * E4: the answer plus three wrong rules: the rule's confusers first, then rules of the same unit,
- * then any. Card-only rules can be options; the rules are distinct.
+ * then any. Card-only rules can be options; the rules are distinct. The rule's overlaps are never
+ * options: they could be true of the word too.
  */
 export const whyCapital = (content: TopicContent, target: Target, rng: Rng): Question | null => {
   const mark = markOf(target);
@@ -105,9 +106,10 @@ export const whyCapital = (content: TopicContent, target: Target, rng: Rng): Que
   const rule = content.rules.find(r => r.id === mark.rule);
   if (!rule) return null;
   const others = (xs: Rule[]) => shuffle(xs.filter(r => r.id !== rule.id).map(r => r.id), rng);
+  const allowed = (id: RuleId) => id !== rule.id && !rule.overlaps?.includes(id);
   const wrong: RuleId[] = [];
   for (const id of [...shuffle(rule.confusers, rng), ...others(content.rules.filter(r => r.unit === rule.unit)), ...others(content.rules)]) {
-    if (id !== rule.id && !wrong.includes(id)) wrong.push(id);
+    if (allowed(id) && !wrong.includes(id)) wrong.push(id);
     if (wrong.length === 3) break;
   }
   if (wrong.length < 3) return null;

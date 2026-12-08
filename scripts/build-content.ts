@@ -27,6 +27,10 @@ for (const topic of TOPICS) {
     seenRule.add(r.id);
     if (!unitNs.has(r.unit)) error(`rule ${r.id}: unknown unit ${r.unit}`);
     for (const c of r.confusers) if (!ruleIds.has(c) || c === r.id) error(`rule ${r.id}: bad confuser ${c}`);
+    for (const o of r.overlaps ?? []) {
+      if (!ruleIds.has(o) || o === r.id) error(`rule ${r.id}: bad overlap ${o}`);
+      if (r.confusers.includes(o)) error(`rule ${r.id}: ${o} is both a confuser and an overlap`);
+    }
     for (const ex of [...r.examples, ...(r.pitfall?.examples ?? [])]) {
       try {
         for (const m of parse(ex).marks) if (!ruleIds.has(m.rule)) error(`rule ${r.id} example: unknown rule ${m.rule} in "${ex}"`);

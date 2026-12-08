@@ -13,8 +13,14 @@
     "{Ak|A1} akçe kara gün içindir."
    ],
    "confusers": [
+    "C4",
+    "D",
+    "F"
+   ],
+   "overlaps": [
     "A2",
     "A3",
+    "A6",
     "B1"
    ]
   },
@@ -31,9 +37,12 @@
     "Atatürk \"{Muhtaç|A2} olduğun kudret, damarlarındaki asil kanda mevcuttur.\" der."
    ],
    "confusers": [
-    "A1",
     "A3",
-    "A6"
+    "C4",
+    "B1"
+   ],
+   "overlaps": [
+    "A1"
    ]
   },
   {
@@ -55,9 +64,12 @@
     ]
    },
    "confusers": [
-    "A1",
     "A2",
-    "A4"
+    "A4",
+    "C4"
+   ],
+   "overlaps": [
+    "A1"
    ]
   },
   {
@@ -112,9 +124,13 @@
     "\"{Gel|A6}-, git-\" birer fiil köküdür."
    ],
    "confusers": [
-    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "overlaps": [
     "A1",
-    "A3"
+    "A2"
    ]
   },
   {
@@ -129,9 +145,12 @@
     "{Ben|B1} yürürüm yane yane / {Aşk|B1} boyadı beni kane"
    ],
    "confusers": [
-    "A1",
     "A2",
+    "C4",
     "A3"
+   ],
+   "overlaps": [
+    "A1"
    ]
   },
   {
@@ -156,7 +175,7 @@
    "confusers": [
     "C2",
     "C3",
-    "A1"
+    "C1"
    ]
   },
   {
@@ -227,6 +246,9 @@
    "confusers": [
     "C2",
     "C4",
+    "C1"
+   ],
+   "overlaps": [
     "C20"
    ]
   },
@@ -280,8 +302,11 @@
    ],
    "confusers": [
     "C6",
-    "C25",
-    "C8"
+    "C8",
+    "C9"
+   ],
+   "overlaps": [
+    "C25"
    ]
   },
   {
@@ -325,6 +350,9 @@
    "confusers": [
     "C10",
     "C6",
+    "C7"
+   ],
+   "overlaps": [
     "C25"
    ]
   },
@@ -504,9 +532,14 @@
     "{Hisar|C17}'dan denizi seyrettik."
    ],
    "confusers": [
+    "C15",
+    "C18",
+    "C12"
+   ],
+   "overlaps": [
+    "C13",
     "C14",
-    "C16",
-    "C13"
+    "C16"
    ]
   },
   {
@@ -524,7 +557,7 @@
     "{Çankaya Lisesi|C18}"
    ],
    "pitfall": {
-    "text": "Özel adların içindeki \"ve, ile, ya, veya, yahut, ki, da, de\" ve \"mı, mi, mu, mü\" küçük yazılır.",
+    "text": "Özel adların içindeki \"ve, ile, ya, veya, yahut, ki, da, de\" ve \"mı, mi, mu, mü\" küçük yazılır. Adın tamamı büyük harfle yazılırsa bu sözler de büyük yazılır: DİL VE TARİH-COĞRAFYA FAKÜLTESİ.",
     "examples": [
      "{Dil ve Tarih-Coğrafya Fakültesi|C18}",
      "{Atatürk Kültür, Dil ve Tarih Yüksek Kurumu|C18}"
@@ -542,11 +575,11 @@
    "level": "temel",
    "short": "Kanun ve yönetmelik adı",
    "title": "Kanun, tüzük, yönetmelik, yönerge ve genelge adlarının her kelimesi büyük harfle başlar.",
-   "explanation": "Türk Medeni Kanunu, Türk Bayrağı Tüzüğü gibi belge adlarının her kelimesi büyük harfle başlar. Amasya Genelgesi gibi tarihî genelgeler de böyledir.",
+   "explanation": "Türk Medeni Kanunu, Türk Bayrağı Tüzüğü, Telif Hakkı Yayın ve Satış Yönetmeliği gibi belge adlarının her kelimesi büyük harfle başlar.",
    "examples": [
     "{Türk Medeni Kanunu|C19}",
     "{Türk Bayrağı Tüzüğü|C19}",
-    "{Amasya Genelgesi|C19}"
+    "{Telif Hakkı Yayın ve Satış Yönetmeliği|C19}"
    ],
    "confusers": [
     "C20",
@@ -572,6 +605,11 @@
     ]
    },
    "confusers": [
+    "C22",
+    "C24",
+    "C21"
+   ],
+   "overlaps": [
     "C18",
     "C19",
     "C3"
@@ -592,7 +630,7 @@
     "{Onuncu Yıl Marşı|C21}"
    ],
    "pitfall": {
-    "text": "Adın parçası olmayan \"gazete, dergi, tablo, kitap\" gibi sözler küçük yazılır. Adın içindeki \"ve, ile, ya, veya, yahut, ki, da, de\" ile \"mı, mi, mu, mü\" de küçük yazılır.",
+    "text": "Adın parçası olmayan \"gazete, dergi, tablo, kitap\" gibi sözler küçük yazılır. Adın içindeki \"ve, ile, ya, veya, yahut, ki, da, de\" ile \"mı, mi, mu, mü\" de küçük yazılır. Adın tamamı büyük harfle yazılırsa bu sözler de büyük yazılır: DİL VE TARİH-COĞRAFYA FAKÜLTESİ.",
     "examples": [
      "Milliyet [gazetesi|C21]",
      "Türk Dili [dergisi|C21]",
@@ -720,8 +758,12 @@
    },
    "confusers": [
     "C26",
+    "C6",
+    "C10"
+   ],
+   "overlaps": [
     "C7",
-    "C6"
+    "C9"
    ]
   },
   {
@@ -742,6 +784,10 @@
     "C25",
     "C14",
     "C5"
+   ],
+   "overlaps": [
+    "C13",
+    "C6"
    ]
   },
   {

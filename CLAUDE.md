@@ -17,11 +17,12 @@ A React 19 + Vite + TypeScript web app where 8th graders in Turkey practise LGS 
 | Exercise generators, sessions, progress (pure functions, with tests) | `src/services/` |
 | Topic list | `src/topics/registry.ts` |
 | Screens | `src/components/` |
+| TDK Yazım Kılavuzu, local copy (git-ignored; `npm run sources:tdk`) | `sources/tdk-yazim-kilavuzu/`: `text/05-…` is the büyük harf section |
 | Design mockups (from the deyimler app, the look we follow) | `docs/design-reference/*.dc.html` |
 
 ## Constraints
 
-- **Content correctness comes first.** Students learn from it. Every rule follows TDK's *Büyük Harflerin Kullanıldığı Yerler* page; every sentence is reviewed by the user before it counts as done. Don't edit approved sentences without telling the user.
+- **Content correctness comes first.** Students learn from it. Every rule follows TDK's *Büyük Harflerin Kullanıldığı Yerler* page; every sentence is reviewed by the user before it counts as done. Don't edit approved sentences without telling the user. In `rules.json`, `confusers` are the preferred wrong options for "Neden büyük?"; `overlaps` are rules also true of the rule's words, never offered as wrong options.
 - **Turkish casing** always goes through `src/lib/turkish.ts` (`tr-TR`: i↔İ, ı↔I). Never a bare `toUpperCase()`/`toLowerCase()` on Turkish text.
 - **The reference app** `C:\Workshop\apps\deyimler-atasozleri-app` is **read-only**: read and port from it, never write there.
 - **The user makes design decisions together with the agent.** Present options with a recommendation and ask; don't settle open questions alone and write them up as decided.
@@ -42,4 +43,5 @@ npm run typecheck
 npm run build          # into dist/; npm run preview serves it
 npm run content:build  # validate content/ and write src/data/
 npm run content:review # write review CSVs for the user
+npm run sources:tdk    # download TDK's Yazım Kılavuzu into sources/ (git-ignored)
 ```
