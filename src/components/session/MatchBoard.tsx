@@ -64,10 +64,11 @@ const MatchBoard: React.FC<{
     if (left !== null) tryPair(left, j); else setRight(right === j ? null : j);
   };
 
-  const tile = 'min-h-20 p-3 rounded-2xl border-2 text-left transition-colors';
-  const lockedTile = 'bg-zinc-100 border-line text-muted flex flex-col justify-between gap-1';
+  // relative + pr-8: the check sits in the corner, in space every tile keeps free, so matching never reflows a tile.
+  const tile = 'relative h-full min-h-20 p-3 pr-8 rounded-2xl border-2 text-left flex flex-col justify-center gap-0.5 transition-colors';
+  const lockedTile = 'bg-zinc-100 border-line text-muted';
   const flashTile = 'bg-wrong-soft border-wrong text-wrong-ink';
-  const Check = () => <Icon name="check" className="text-green-ink text-[18px]! font-bold" />;
+  const Check = () => <Icon name="check" className="absolute top-2.5 right-2.5 text-green-ink text-[18px]! font-bold" />;
   const missed = [...misses.keys()];
 
   return (
@@ -77,40 +78,37 @@ const MatchBoard: React.FC<{
           <p className="text-xs font-extrabold tracking-widest text-muted">EŞLEŞTİR</p>
           <h1 className="text-[22px] font-extrabold tracking-tight">Her büyük harfi kuralıyla eşle</h1>
         </div>
-        <div className="grid grid-cols-2 gap-2.5 items-start">
-          <div className="flex flex-col gap-2.5">
-            {pairs.map((_, i) => {
-              const s = snips[i];
-              const isMatched = matched.has(i);
-              return (
-                <button key={i} onClick={() => pickLeft(i)} disabled={isMatched} aria-pressed={left === i}
-                  className={`${tile} ${isMatched ? lockedTile : flash?.left === i ? flashTile
+        {/* One grid, row by row: every row is as tall as the tallest tile from the start (auto-rows-fr),
+            so the two columns stay level and no tile grows when it's picked or matched. */}
+        <div className="grid grid-cols-2 auto-rows-fr gap-2.5">
+          {pairs.map((_, i) => {
+            const s = snips[i];
+            const leftMatched = matched.has(i);
+            const id = question.rules[i];
+            const rightMatched = isRuleMatched(i);
+            return (
+              <React.Fragment key={i}>
+                <button onClick={() => pickLeft(i)} disabled={leftMatched} aria-pressed={left === i}
+                  className={`${tile} ${leftMatched ? lockedTile : flash?.left === i ? flashTile
                     : left === i ? 'bg-panel border-panel text-white shadow-[0_4px_0_var(--color-primary)]'
                     : 'bg-surface border-line'}`}>
-                  <span className="text-lg font-extrabold leading-tight">{s.word}</span>
-                  <span className={`block text-xs leading-snug ${left === i && !isMatched ? 'text-white/70' : 'text-muted'}`}>
+                  <span className="block text-lg font-extrabold leading-tight">{s.word}</span>
+                  <span className={`block text-xs leading-snug ${left === i && !leftMatched ? 'text-white/70' : 'text-muted'}`}>
                     {s.before && `${s.before} `}<b>{s.word}</b>{s.after && ` ${s.after}`}
                   </span>
-                  {isMatched && <Check />}
+                  {leftMatched && <Check />}
                 </button>
-              );
-            })}
-          </div>
-          <div className="flex flex-col gap-2.5">
-            {question.rules.map((id, j) => {
-              const isMatched = isRuleMatched(j);
-              return (
-                <button key={j} onClick={() => pickRight(j)} disabled={isMatched} aria-pressed={right === j}
-                  className={`${tile} text-sm font-bold leading-snug ${isMatched ? lockedTile : flash?.right === j ? flashTile
-                    : right === j ? 'bg-panel border-panel text-white'
+                <button onClick={() => pickRight(i)} disabled={rightMatched} aria-pressed={right === i}
+                  className={`${tile} text-sm font-bold leading-snug ${rightMatched ? lockedTile : flash?.right === i ? flashTile
+                    : right === i ? 'bg-panel border-panel text-white'
                     : left !== null ? 'bg-surface border-dashed border-[#9FB0A5]'
                     : 'bg-surface border-line'}`}>
-                  <span>{rules.get(id)?.short ?? id}</span>
-                  {isMatched && <Check />}
+                  <span className="block">{rules.get(id)?.short ?? id}</span>
+                  {rightMatched && <Check />}
                 </button>
-              );
-            })}
-          </div>
+              </React.Fragment>
+            );
+          })}
         </div>
       </main>
       {done ? (
