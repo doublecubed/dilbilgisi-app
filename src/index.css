@@ -1,0 +1,44 @@
+/* Tailwind v4 from npm; only the app's source files are scanned (the data files hold no classes).
+   Palette and base styles ported from the deyimler-atasozleri app (its 2026-11-27 mockups,
+   saved in docs/design-reference/). Light mode only for sprint 1. */
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "./";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", sans-serif;
+
+  --color-primary: #13ec5b;
+  --color-background-light: #f5f7f4;
+
+  /* The neon green and gold are fills only; text uses the darker inks, readable on white. */
+  --color-surface: #ffffff;
+  --color-ink: #0f1e15;
+  --color-muted: #56635a;
+  --color-line: #e3e8e2;
+  --color-panel: #0d1a11;
+  --color-green-ink: #0b6b32;
+  --color-green-ink-strong: #064d23;
+  --color-green-soft: #ddf9e6;
+  --color-gold: #c5a059;
+  --color-gold-light: #e2c98f;
+  --color-gold-ink: #7d5e17;
+  --color-gold-soft: #f8f1e2;
+  --color-wrong: #c2410c;
+  --color-wrong-soft: #fff1e8;
+  --color-wrong-ink: #9a3412;
+}
+
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  body {
+    font-family: var(--font-display);
+    -webkit-tap-highlight-color: transparent;
+    @apply bg-background-light text-ink;
+  }
+}
