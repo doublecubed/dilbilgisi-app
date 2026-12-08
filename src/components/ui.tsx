@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Stage } from '../services/progress.ts';
 
 /** Shared pieces, ported from the deyimler-atasozleri app's components/ui.tsx. */
 
@@ -33,3 +34,38 @@ export const Screen: React.FC<{ children: React.ReactNode; className?: string }>
     {children}
   </main>
 );
+
+
+/** Stages as one bar: learned (dark green), working (green), weak (orange), new (gray). */
+export const StageBar: React.FC<{ counts: Record<Stage, number>; className?: string }> = ({ counts, className = '' }) => {
+  const total = counts.yeni + counts.calisiliyor + counts.zayif + counts.ogrenildi;
+  const pct = (n: number) => (total ? `${(n / total) * 100}%` : '0%');
+  return (
+    <div role="img" aria-label={`${counts.ogrenildi} öğrenildi, ${counts.calisiliyor} çalışılıyor, ${counts.zayif} zayıf, ${counts.yeni} yeni`}
+      className={`flex gap-0.5 h-1.5 rounded-full overflow-hidden ${className}`}>
+      {counts.ogrenildi > 0 && <span className="bg-green-ink" style={{ width: pct(counts.ogrenildi) }} />}
+      {counts.calisiliyor > 0 && <span className="bg-primary" style={{ width: pct(counts.calisiliyor) }} />}
+      {counts.zayif > 0 && <span className="bg-wrong" style={{ width: pct(counts.zayif) }} />}
+      <span className="flex-1 bg-line" />
+    </div>
+  );
+};
+
+const STAGE_STYLE: Record<Stage, string> = {
+  yeni: 'bg-zinc-100 text-muted',
+  calisiliyor: 'bg-green-soft text-green-ink',
+  zayif: 'bg-wrong-soft text-wrong-ink',
+  ogrenildi: 'bg-green-ink text-white',
+};
+const STAGE_TEXT: Record<Stage, string> = { yeni: 'YENİ', calisiliyor: 'ÇALIŞILIYOR', zayif: 'ZAYIF', ogrenildi: 'ÖĞRENİLDİ' };
+
+export const StageTag: React.FC<{ stage: Stage }> = ({ stage }) => (
+  <span className={`text-[10px] font-extrabold tracking-wider px-2 py-0.5 rounded-md shrink-0 ${STAGE_STYLE[stage]}`}>{STAGE_TEXT[stage]}</span>
+);
+
+export const Tag: React.FC<{ children: React.ReactNode; tone?: 'gray' | 'gold' }> = ({ children, tone = 'gray' }) => (
+  <span className={`text-[10px] font-extrabold tracking-wider px-2 py-0.5 rounded-md shrink-0 ${tone === 'gold' ? 'bg-gold-soft text-gold-ink' : 'bg-zinc-100 text-zinc-600'}`}>{children}</span>
+);
+
+/** The primary dark button of the reference design. */
+export const primaryButton = 'h-14 rounded-2xl bg-panel text-white font-extrabold text-base disabled:bg-line disabled:text-muted';
