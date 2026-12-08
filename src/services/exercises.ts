@@ -169,14 +169,21 @@ export const rightAnswer = (q: Question): string => {
 
 /**
  * What an answer says about the student, for progress: each (rule, sentence) it tests and whether
- * they got it. In an LGS question the student is credited or debited on the flipped items' rules.
+ * they got it. In an LGS question only the items the student judged count: `yanlis` credits or
+ * debits the flipped item (a wrong pick means they missed it); `dogru` right credits all three
+ * flipped items, a wrong pick debits only the flipped item they took for right. `picked` = the
+ * option index chosen.
  */
-export const outcomes = (q: Question, correct: boolean): { rule: RuleId; sentenceId: string; correct: boolean }[] => {
+export const outcomes = (q: Question, correct: boolean, picked?: number): { rule: RuleId; sentenceId: string; correct: boolean }[] => {
+  const of = (it: { sentence: Sentence; flipped: number | null }) =>
+    ({ rule: parsed(it.sentence).marks[it.flipped!].rule, sentenceId: it.sentence.id, correct });
   switch (q.type) {
-    case 'LGS':
-      return q.items
-        .filter(it => it.flipped !== null)
-        .map(it => ({ rule: parsed(it.sentence).marks[it.flipped!].rule, sentenceId: it.sentence.id, correct }));
+    case 'LGS': {
+      const flipped = q.items.filter(it => it.flipped !== null);
+      if (q.variant === 'yanlis' || correct) return flipped.map(of);
+      const it = picked !== undefined ? q.items[picked] : undefined;
+      return it && it.flipped !== null ? [of(it)] : [];
+    }
     case 'MATCH':
       return []; // reported per pair by the board
     default:

@@ -78,7 +78,9 @@ describe('LGS sorusu', () => {
     if (q?.type !== 'LGS') throw new Error('no question');
     expect(q.items.filter(i => i.flipped !== null).length).toBe(3);
     expect(q.items[q.answer].flipped).toBeNull();
-    expect(outcomes(q, false).length).toBe(3);
+    expect(outcomes(q, true).length).toBe(3);
+    const wrongPick = q.items.findIndex(i => i.flipped !== null);
+    expect(outcomes(q, false, wrongPick)).toEqual([{ rule: ruleOf({ sentence: q.items[wrongPick].sentence, mark: q.items[wrongPick].flipped! }), sentenceId: q.items[wrongPick].sentence.id, correct: false }]);
   });
   it('needs three fillers', () => {
     expect(lgs(t, fill.slice(0, 2), 'yanlis', seeded(1))).toBeNull();
