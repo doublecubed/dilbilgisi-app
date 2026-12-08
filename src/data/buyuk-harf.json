@@ -839,5 +839,186 @@
    "subtitle": "Konyalı, Van kedisi, lira; tabela, başlık, resim altı"
   }
  ],
- "sentences": []
+ "sentences": [
+  {
+   "id": "c14-01",
+   "rule": "C14",
+   "markup": "Yazın ailecek {Van|C13} {Gölü|C14} kıyısında kamp yaptık."
+  },
+  {
+   "id": "c14-02",
+   "rule": "C14",
+   "markup": "{Ağrı|C13} {Dağı|C14}, ülkemizin en yüksek dağıdır."
+  },
+  {
+   "id": "c14-03",
+   "rule": "C14",
+   "markup": "Babaannem {Rize|C13}'nin {Çamlıhemşin|C13} [ilçesine|C14] bağlı bir köyde yaşıyor."
+  },
+  {
+   "id": "c14-04",
+   "rule": "C14",
+   "markup": "{Fırat|C13} {Nehri|C14} ile {Dicle|C13} {Nehri|C14} {Basra|C13} {Körfezi|C14}'ne dökülür."
+  },
+  {
+   "id": "c14-05",
+   "rule": "C14",
+   "markup": "Tatilde {Konya|C13} [ilinde|C14] yaşayan akrabalarımızı ziyaret ettik."
+  },
+  {
+   "id": "c14-06",
+   "rule": "C14",
+   "markup": "{Çanakkale|C13} {Boğazı|C14}, {Marmara|C13} {Denizi|C14}'ni {Ege|C13} {Denizi|C14}'ne bağlar."
+  },
+  {
+   "id": "c14-07",
+   "rule": "C14",
+   "markup": "{Erciyes|C13} {Dağı|C14}'nda kayak yapmak için {Kayseri|C13}'ye gittik."
+  },
+  {
+   "id": "c14-08",
+   "rule": "C14",
+   "markup": "{Eskişehir|C13}'in {Sivrihisar|C13} [ilçesinde|C14] tarihî bir cami gezdik."
+  },
+  {
+   "id": "c14-09",
+   "rule": "C14",
+   "markup": "{Tuna|C13} {Nehri|C14} birçok {Avrupa|C13} ülkesinden geçerek {Karadeniz|C13}'e dökülür."
+  },
+  {
+   "id": "c14-10",
+   "rule": "C14",
+   "markup": "Okul gezisinde {Salda|C13} {Gölü|C14}'nün bembeyaz kıyılarını gördük."
+  },
+  {
+   "id": "c14-11",
+   "rule": "C14",
+   "markup": "{Mersin|C13} [ilinin|C14] {Silifke|C13} [ilçesi|C14] çileğiyle ünlüdür."
+  },
+  {
+   "id": "c14-12",
+   "rule": "C14",
+   "markup": "Gezimizde {Sapanca|C13} {Gölü|C14} ile {Abant|C13} {Gölü|C14}'nü gördük."
+  },
+  {
+   "id": "c21-01",
+   "rule": "C21",
+   "markup": "Bu yaz {Reşat Nuri Güntekin|C1}'in {Çalıkuşu|C21} [romanını|C21] okudum."
+  },
+  {
+   "id": "c21-02",
+   "rule": "C21",
+   "markup": "Dedem her sabah {Hürriyet|C21} [gazetesini|C21] okur."
+  },
+  {
+   "id": "c21-03",
+   "rule": "C21",
+   "markup": "{Mehmet Akif Ersoy|C1}'un şiirleri {Safahat|C21} adlı eserde toplanmıştır."
+  },
+  {
+   "id": "c21-04",
+   "rule": "C21",
+   "markup": "Kütüphaneden {Suç ve Ceza|C21} ile {Sefiller|C21} romanlarını ödünç aldım."
+  },
+  {
+   "id": "c21-05",
+   "rule": "C21",
+   "markup": "{Türk Dili|C21} [dergisinin|C21] son sayısında güzel bir öykü vardı."
+  },
+  {
+   "id": "c21-06",
+   "rule": "C21",
+   "markup": "{Fuzuli|C1}, en çok {Leyla ile Mecnun|C21} mesnevisiyle tanınır."
+  },
+  {
+   "id": "c21-07",
+   "rule": "C21",
+   "markup": "Müzede {Osman Hamdi|C1} {Bey|C2}'in {Kaplumbağa Terbiyecisi|C21} [tablosunu|C21] gördük."
+  },
+  {
+   "id": "c21-08",
+   "rule": "C21",
+   "markup": "Törende hep birlikte {Onuncu Yıl Marşı|C21}'nı söyledik."
+  },
+  {
+   "id": "c21-09",
+   "rule": "C21",
+   "markup": "{Namık Kemal|C1}, {Vatan yahut Silistre|C21} adlı tiyatro eseriyle tanınır."
+  },
+  {
+   "id": "c21-10",
+   "rule": "C21",
+   "markup": "Yeni kanunlar {Resmî Gazete|C21}'de yayımlanınca yürürlüğe girer."
+  },
+  {
+   "id": "c21-11",
+   "rule": "C21",
+   "markup": "{Halit Ziya Uşaklıgil|C1}'in {Mai ve Siyah|C21} romanı {Servetifünun Dönemi|C24}'nde yazılmıştır."
+  },
+  {
+   "id": "c21-12",
+   "rule": "C21",
+   "markup": "Kardeşim {Küçük Prens|C21} [kitabını|C21] üç kez okudu."
+  },
+  {
+   "id": "ç-01",
+   "rule": "Ç",
+   "markup": "{Türkiye Büyük Millet Meclisi|C18} 23 {Nisan|Ç} 1920'de açıldı."
+  },
+  {
+   "id": "ç-02",
+   "rule": "Ç",
+   "markup": "Okullar bu yıl [eylülün|Ç] ikinci haftasında açılacak."
+  },
+  {
+   "id": "ç-03",
+   "rule": "Ç",
+   "markup": "{Mustafa Kemal|C1} 19 {Mayıs|Ç} 1919'da {Samsun|C13}'a çıktı."
+  },
+  {
+   "id": "ç-04",
+   "rule": "Ç",
+   "markup": "Her [cumartesi|Ç] sabahı dedemle balığa gideriz."
+  },
+  {
+   "id": "ç-05",
+   "rule": "Ç",
+   "markup": "Kardeşim 3 {Mart|Ç} 2015 {Salı|Ç} günü doğdu."
+  },
+  {
+   "id": "ç-06",
+   "rule": "Ç",
+   "markup": "Bu yıl [ocak|Ç] ayında çok kar yağdı."
+  },
+  {
+   "id": "ç-07",
+   "rule": "Ç",
+   "markup": "Karne törenimiz 19 {Haziran|Ç}'da yapılacak."
+  },
+  {
+   "id": "ç-08",
+   "rule": "Ç",
+   "markup": "Sınav sonuçları [temmuz|Ç] başında açıklanır."
+  },
+  {
+   "id": "ç-09",
+   "rule": "Ç",
+   "markup": "{İstanbul|C13}, 29 {Mayıs|Ç} 1453'te fethedildi."
+  },
+  {
+   "id": "ç-10",
+   "rule": "Ç",
+   "markup": "Kütüphane [pazartesi|Ç] günleri kapalıdır."
+  },
+  {
+   "id": "ç-11",
+   "rule": "Ç",
+   "markup": "{Atatürk|C1} 10 {Kasım|Ç} 1938'de {Dolmabahçe Sarayı|C16}'nda hayatını kaybetti."
+  },
+  {
+   "id": "ç-12",
+   "rule": "Ç",
+   "markup": "Toplantı 14 {Şubat|Ç}'ta değil, [mart|Ç] ortasında yapılacak."
+  }
+ ]
 }

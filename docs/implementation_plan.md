@@ -8,6 +8,8 @@ Reference app: `C:\Workshop\apps\deyimler-atasozleri-app`, **read-only**. "Port"
 
 - **M1 done (2026-12-09):** Vite + React + Tailwind scaffold, the reference palette, the route shell with placeholder screens, `CLAUDE.md`, git.
 - **M2 done except the user's review (2026-12-09):** `src/types.ts`, `content/buyuk-harf/rules.json` (37 rules: 28 temel, 9 ileri; D, E, F `cardOnly`), `units.json` (7 units), `src/topics/registry.ts`. **Waiting on the user:** `content/buyuk-harf/review/rules_review.csv`. S3.1–S3.3 were pulled forward for it: `src/lib/turkish.ts`, `src/lib/markup.ts` (with tests), `scripts/build-content.ts`, `scripts/review-content.ts`.
+- **M3 done (2026-12-09):** `src/services/exercises.ts` (generators E2–E7, `outcomes` for progress), `src/services/sessions.ts` (unit, rule, karma tekrar, LGS denemesi, Hatalarım; builders take a `Learner` view of progress), 33 tests passing. The question types are named `TRUE_FALSE, FIND_ERROR, WHY_CAPITAL, UPPER_LOWER, LGS, MATCH`; a session is a list of `Step`s (`LEARN` or a question).
+- **M4 pilot written (2026-12-09), waiting on the user:** 36 sentences (C14, C21, Ç) in `content/buyuk-harf/sentences.csv`; review sheet `content/buyuk-harf/review/sentences_review.csv`; guidelines in `content/buyuk-harf/WRITING.md`. The full set (S4.2) waits for the pilot review.
 
 ## Conventions
 
