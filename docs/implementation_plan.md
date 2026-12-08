@@ -7,6 +7,7 @@ Reference app: `C:\Workshop\apps\deyimler-atasozleri-app`, **read-only**. "Port"
 ## Current state
 
 - **M1 done (2026-12-09):** Vite + React + Tailwind scaffold, the reference palette, the route shell with placeholder screens, `CLAUDE.md`, git.
+- **M2 done except the user's review (2026-12-09):** `src/types.ts`, `content/buyuk-harf/rules.json` (37 rules: 28 temel, 9 ileri; D, E, F `cardOnly`), `units.json` (7 units), `src/topics/registry.ts`. **Waiting on the user:** `content/buyuk-harf/review/rules_review.csv`. S3.1–S3.3 were pulled forward for it: `src/lib/turkish.ts`, `src/lib/markup.ts` (with tests), `scripts/build-content.ts`, `scripts/review-content.ts`.
 
 ## Conventions
 
@@ -113,7 +114,7 @@ render(p: ParsedSentence, flipped?: Set<number>): string;   // plain sentence, s
 
 **S3.3 Content build** (`scripts/build-content.ts`, `npm run content:build`)
 - Reads `content/buyuk-harf/rules.json`, `units.json`, `sentences.csv` (UTF-8 with BOM, comma, the RFC 4180 parser ported from the reference's `scripts/lib/csv.ts`).
-- `sentences.csv` columns: `id, kural, cumle, karar, duzeltme, yorum`. `kural` = the rule the sentence was written for (a sentence may contain marks of other rules too). Rows with `karar = sil` are dropped; rows with `karar = düzelt` use `duzeltme` as the sentence. Rows with an unresolved `düzelt` and an empty `duzeltme` fail the build.
+- `sentences.csv` columns: `id, kural, cumle` (`cumle` in markup). `kural` = the rule the sentence was written for (a sentence may contain marks of other rules too). The user's decisions don't live here: they go in the review sheets (`content/<topic>/review/*.csv`, written by `content:review`), and Claude applies them to the sources (changed 2026-12-09: one source of truth, no half-applied rows).
 - Validates: markup parses; every rule id in a mark exists; every sentence has ≥ 1 mark; every rule has ≥ its target count (temel 8, ileri 3; warning, not an error, until the full set is in); ids are unique; no duplicate sentences.
 - Writes `src/data/buyuk-harf.json` (`{ rules, units, sentences: [{ id, rule, markup }] }`) and prints a summary: sentences per rule, marks per rule, `{}` vs `[]` per rule.
 

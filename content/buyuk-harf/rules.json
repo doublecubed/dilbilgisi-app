@@ -1,0 +1,569 @@
+[
+  {
+    "id": "A1", "unit": 1, "level": "temel",
+    "short": "Cümle başı",
+    "title": "Cümleler büyük harfle başlar.",
+    "explanation": "Her cümlenin ilk kelimesi büyük harfle başlar. Nokta, soru işareti ya da ünlemle biten bir cümleden sonra gelen yeni cümle de büyük harfle başlar.",
+    "examples": [
+      "{Yarın|A1} sınavımız var. {Erken|A1} yatmalıyım.",
+      "{Kitabını|A1} getirdin mi?",
+      "{Ak|A1} akçe kara gün içindir."
+    ],
+    "confusers": ["A2", "A3", "B1"]
+  },
+  {
+    "id": "A2", "unit": 1, "level": "temel",
+    "short": "Tırnak içindeki cümle",
+    "title": "Tırnak ya da yay ayraç içindeki cümleler büyük harfle başlar.",
+    "explanation": "Birinin sözünü tırnak içinde aktardığımızda alıntılanan cümle, ana cümlenin ortasında olsa bile büyük harfle başlar.",
+    "examples": [
+      "Öğretmenimiz \"{Kitap|A2} okumak insanı geliştirir.\" dedi.",
+      "Annem \"{Yemek|A2} hazır, sofraya gelin!\" diye seslendi.",
+      "Atatürk \"{Muhtaç|A2} olduğun kudret, damarlarındaki asil kanda mevcuttur.\" der."
+    ],
+    "confusers": ["A1", "A3", "A6"]
+  },
+  {
+    "id": "A3", "unit": 1, "level": "temel",
+    "short": "İki noktadan sonraki cümle",
+    "title": "İki noktadan sonra gelen cümle büyük harfle başlar.",
+    "explanation": "İki nokta (:) işaretinden sonra tam bir cümle geliyorsa bu cümle büyük harfle başlar.",
+    "examples": [
+      "Dedem hep şunu söyler: {Bugünün|A3} işini yarına bırakma.",
+      "Öğretmen bir uyarı yaptı: {Sınavda|A3} kurşun kalem kullanın."
+    ],
+    "pitfall": {
+      "text": "İki noktadan sonra cümle değil, sıralanan örnekler gelirse (bunlar özel ad değilse) küçük harfle başlar.",
+      "examples": [
+        "Çantama şunları koydum: [defter|A3], kalem, silgi ve cetvel.",
+        "Bakkaldan şunları al: [ekmek|A3], süt ve peynir."
+      ]
+    },
+    "confusers": ["A1", "A2", "A4"]
+  },
+  {
+    "id": "A4", "unit": 1, "level": "ileri",
+    "short": "İki çizgi arası",
+    "title": "İki çizgi arasındaki açıklama cümlesi küçük harfle başlar.",
+    "explanation": "Cümlenin içine iki kısa çizgiyle (- -) eklenen açıklama, ayrı bir cümle gibi görünse de küçük harfle başlar.",
+    "examples": [
+      "Dedem -[bunu|A4] bütün köy bilir- çok iyi bir marangozdu.",
+      "Bu kitabı -[sana|A4] daha önce de söylemiştim- mutlaka okumalısın."
+    ],
+    "confusers": ["A2", "A3", "A1"]
+  },
+  {
+    "id": "A5", "unit": 1, "level": "ileri",
+    "short": "Rakamla başlayan cümle",
+    "title": "Rakamla başlayan cümlede rakamdan sonraki kelime, özel ad değilse küçük harfle başlar.",
+    "explanation": "Cümle bir rakamla başlıyorsa rakamdan sonra gelen kelime küçük yazılır. O kelime bir özel adsa elbette büyük kalır.",
+    "examples": [
+      "2023 [yılında|A5] okulumuz yüzüncü yaşını kutladı.",
+      "15 [kişilik|A5] sınıfımız müzeye gitti."
+    ],
+    "pitfall": {
+      "text": "Rakamdan sonra gelen kelime özel adsa büyük harfle başlar.",
+      "examples": ["1453'te {İstanbul|C13} fethedildi."]
+    },
+    "confusers": ["A1", "Ç", "A6"]
+  },
+  {
+    "id": "A6", "unit": 1, "level": "ileri",
+    "short": "Örnek kelimeyle başlayan cümle",
+    "title": "Örnek olarak verilen kelimelerle başlayan cümlenin ilk harfi büyük yazılır.",
+    "explanation": "Cümle, tırnak içinde örnek olarak verilen kelimelerle başlasa bile cümlenin ilk harfi büyük yazılır.",
+    "examples": [
+      "\"{Kalem|A6}, defter, silgi\" kelimeleri birer addır.",
+      "\"{Gel|A6}-, git-\" birer fiil köküdür."
+    ],
+    "confusers": ["A2", "A1", "A3"]
+  },
+  {
+    "id": "B1", "unit": 1, "level": "temel",
+    "short": "Dize başı",
+    "title": "Şiirde her dize büyük harfle başlar.",
+    "explanation": "Şiirin her satırı (dizesi) büyük harfle başlar; önceki dize virgülle bitse ya da hiç noktalama işareti almasa bile.",
+    "examples": [
+      "{Korkma|B1}, sönmez bu şafaklarda yüzen al sancak; / {Sönmeden|B1} yurdumun üstünde tüten en son ocak.",
+      "{Ben|B1} yürürüm yane yane / {Aşk|B1} boyadı beni kane"
+    ],
+    "confusers": ["A1", "A2", "A3"]
+  },
+  {
+    "id": "C4", "unit": 1, "level": "temel",
+    "short": "Hitap ve saygı sözü",
+    "title": "Saygı sözlerinden sonra gelen makam sözleri ile mektup ve resmî yazılardaki hitaplar büyük harfle başlar.",
+    "explanation": "\"Sayın\" gibi bir saygı sözünden sonra gelen makam adı (Bakan, Müdür, Başkan) büyük harfle başlar. Mektupların ve resmî yazıların başındaki hitaplar da büyük harfle başlar: Sevgili Kardeşim, Değerli Öğretmenim.",
+    "examples": [
+      "{Sayın Bakan|C4},",
+      "{Sayın Müdür|C4},",
+      "{Sevgili Kardeşim|C4},",
+      "{Değerli Dinleyiciler|C4},"
+    ],
+    "pitfall": {
+      "text": "Aynı sözler bir hitap değil de cümlenin sıradan bir parçasıysa küçük yazılır.",
+      "examples": ["Bu kitabı [sevgili|C4] kardeşime aldım."]
+    },
+    "confusers": ["C2", "C3", "A1"]
+  },
+
+  {
+    "id": "C1", "unit": 2, "level": "temel",
+    "short": "Kişi adı ve soyadı",
+    "title": "Kişi adları, soyadları ve takma adlar büyük harfle başlar.",
+    "explanation": "İnsanların adları ve soyadları büyük harfle başlar. Yazarların kullandığı takma adlar da öyle: Aka Gündüz, Server Bedi.",
+    "examples": [
+      "{Mustafa Kemal Atatürk|C1}",
+      "{Ali|C1} ile {Zeynep|C1} kütüphaneye gitti.",
+      "{Sait Faik Abasıyanık|C1}",
+      "{Aka Gündüz|C1}"
+    ],
+    "confusers": ["C2", "C5", "C3"]
+  },
+  {
+    "id": "C2", "unit": 2, "level": "temel",
+    "short": "Unvan ve lakap",
+    "title": "Kişi adından önce ya da sonra gelen unvan, saygı sözü, rütbe ve lakaplar büyük harfle başlar.",
+    "explanation": "Bey, Hanım, Efendi, Doktor, Kaymakam, Sayın gibi sözler bir kişi adıyla birlikte kullanılınca büyük harfle başlar. Lakaplar da öyle: Kanuni Sultan Süleyman, Mimar Sinan. Akrabalık adı bir lakap olarak kullanılıyorsa o da büyük başlar: Dayı Kemal.",
+    "examples": [
+      "Ahmet {Bey|C2}",
+      "{Doktor|C2} Elif Yılmaz",
+      "{Kaymakam|C2} Erol {Bey|C2}",
+      "{Kanuni Sultan|C2} Süleyman",
+      "{Mimar|C2} Sinan",
+      "{Dayı|C2} Kemal"
+    ],
+    "pitfall": {
+      "text": "Akrabalık bildiren kelimeler (teyze, amca, abla, dayı, dede...) bir adla birlikte kullanılsa da küçük harfle başlar.",
+      "examples": [
+        "Ayşe [teyzemin|C2] keki çok güzel.",
+        "Tülay [ablama|C2] gittim.",
+        "Hasan [amca|C2] bahçeyi suladı."
+      ]
+    },
+    "confusers": ["C1", "C3", "C4"]
+  },
+  {
+    "id": "C3", "unit": 2, "level": "temel",
+    "short": "Ad yerine kullanılan makam",
+    "title": "Cümle içinde bir kişinin adı yerine kullanılan makam ve unvan sözleri büyük harfle başlar.",
+    "explanation": "Belli bir kişiyi kastedip adını söylemeden makamıyla andığımızda (Vali, Kaymakam, Müdür) bu söz büyük harfle başlar.",
+    "examples": [
+      "Yurt dışından gelen heyeti {Vali|C3} dün kabul etti.",
+      "Okulumuzu bugün {Kaymakam|C3} ziyaret etti."
+    ],
+    "pitfall": {
+      "text": "Makam sözü belli bir kişiyi değil, genel olarak o görevi anlatıyorsa küçük yazılır.",
+      "examples": ["Her ilin bir [valisi|C3] vardır."]
+    },
+    "confusers": ["C2", "C4", "C20"]
+  },
+  {
+    "id": "C5", "unit": 2, "level": "temel",
+    "short": "Hayvan adı",
+    "title": "Hayvanlara verilen özel adlar büyük harfle başlar.",
+    "explanation": "Evcil hayvanlarımıza koyduğumuz adlar özel addır ve büyük harfle başlar. Hayvanın türünü bildiren kelime (kedi, köpek) ise küçük kalır.",
+    "examples": [
+      "Kedimizin adı {Pamuk|C5}.",
+      "Komşumuzun köpeği {Karabaş|C5} bahçede uyuyor.",
+      "{Boncuk|C5}, {Fındık|C5}, {Minnoş|C5}"
+    ],
+    "confusers": ["C1", "C26", "C2"]
+  },
+
+  {
+    "id": "C6", "unit": 3, "level": "temel",
+    "short": "Millet ve boy adı",
+    "title": "Millet, boy ve oymak adları büyük harfle başlar.",
+    "explanation": "Türk, Alman, Japon gibi millet adları; Oğuz, Kazak, Özbek gibi boy adları ve Karakeçili gibi oymak adları büyük harfle başlar.",
+    "examples": [
+      "{Türk|C6}, {Alman|C6}, {Arap|C6}, {Japon|C6}",
+      "{Oğuz|C6}, {Kazak|C6}, {Kırgız|C6}, {Özbek|C6}",
+      "{Karakeçili|C6}"
+    ],
+    "confusers": ["C7", "C8", "C25"]
+  },
+  {
+    "id": "C7", "unit": 3, "level": "temel",
+    "short": "Dil ve lehçe adı",
+    "title": "Dil ve lehçe adları büyük harfle başlar.",
+    "explanation": "Türkçe, İngilizce, Arapça gibi dil adları ile Kazak Türkçesi, Tatarca gibi lehçe adları büyük harfle başlar.",
+    "examples": [
+      "{Türkçe|C7}, {İngilizce|C7}, {Almanca|C7}, {Arapça|C7}",
+      "{Kazakça|C7}, {Özbekçe|C7}, {Tatarca|C7}",
+      "Ders kitabımız {Türkçe|C7} yazılmış."
+    ],
+    "confusers": ["C6", "C25", "C8"]
+  },
+  {
+    "id": "C8", "unit": 3, "level": "temel",
+    "short": "Devlet adı",
+    "title": "Devlet adları büyük harfle başlar.",
+    "explanation": "Devlet adlarının bütün kelimeleri büyük harfle başlar: Türkiye Cumhuriyeti, Amerika Birleşik Devletleri.",
+    "examples": [
+      "{Türkiye Cumhuriyeti|C8}",
+      "{Kuzey Kıbrıs Türk Cumhuriyeti|C8}",
+      "{Amerika Birleşik Devletleri|C8}",
+      "{Azerbaycan|C8}"
+    ],
+    "pitfall": {
+      "text": "\"devlet\" kelimesi bir devletin adının parçası değilse küçük yazılır.",
+      "examples": ["Her [devletin|C8] bir bayrağı vardır."]
+    },
+    "confusers": ["C13", "C18", "C6"]
+  },
+  {
+    "id": "C9", "unit": 3, "level": "temel",
+    "short": "Din ve mezhep adı",
+    "title": "Din ve mezhep adları ile bunlara bağlı kişileri bildiren sözler büyük harfle başlar.",
+    "explanation": "Müslümanlık, Hristiyanlık, Budizm gibi din adları; Hanefilik, Katoliklik gibi mezhep adları ve bunlara bağlı kişileri anlatan Müslüman, Hristiyan, Budist gibi sözler büyük harfle başlar.",
+    "examples": [
+      "{Müslümanlık|C9}, {Müslüman|C9}",
+      "{Hristiyanlık|C9}, {Hristiyan|C9}",
+      "{Budizm|C9}, {Budist|C9}",
+      "{Hanefilik|C9}, {Hanefi|C9}"
+    ],
+    "confusers": ["C10", "C6", "C25"]
+  },
+  {
+    "id": "C10", "unit": 3, "level": "temel",
+    "short": "Din ve mitoloji özel adı",
+    "title": "Din ve mitolojiyle ilgili özel adlar büyük harfle başlar.",
+    "explanation": "Allah, Tanrı, Cebrail gibi dinle ilgili özel adlar ve Zeus, Osiris gibi mitoloji adları büyük harfle başlar.",
+    "examples": [
+      "{Allah|C10}, {Tanrı|C10}, {Cebrail|C10}",
+      "{Zeus|C10}, {Osiris|C10}, {Kibele|C10}"
+    ],
+    "pitfall": {
+      "text": "\"tanrı, allah, ilah\" kelimeleri özel ad olarak kullanılmazsa küçük harfle başlar.",
+      "examples": [
+        "Eski Yunan [tanrıları|C10] Olimpos'ta yaşardı.",
+        "O, müzik dünyasının [ilahı|C10] sayılırdı."
+      ]
+    },
+    "confusers": ["C9", "C1", "C11"]
+  },
+
+  {
+    "id": "C11", "unit": 4, "level": "temel",
+    "short": "Gezegen ve yıldız adı",
+    "title": "Gezegen ve yıldız adları büyük harfle başlar.",
+    "explanation": "Merkür, Mars, Satürn gibi gezegen adları ve yıldız adları büyük harfle başlar. Dünya, Güneş ve Ay da gök cismi olarak anıldığında büyük harfle başlar.",
+    "examples": [
+      "{Merkür|C11}, {Mars|C11}, {Neptün|C11}, {Satürn|C11}",
+      "{Dünya|C11}, {Güneş|C11}'in çevresinde döner.",
+      "{Ay|C11}, {Dünya|C11}'nın uydusudur."
+    ],
+    "pitfall": {
+      "text": "\"dünya, güneş, ay\" gök cismi anlamı dışında kullanılırsa küçük harfle başlar.",
+      "examples": [
+        "Bütün [dünya|C11] bu maçı izledi.",
+        "Öğle saatlerinde [güneşte|C11] fazla kalma.",
+        "Kira her [ay|C11] başında ödenir."
+      ]
+    },
+    "confusers": ["C13", "C12", "C10"]
+  },
+  {
+    "id": "C12", "unit": 4, "level": "temel",
+    "short": "Doğu / Batı (düşünce)",
+    "title": "\"Doğu\" ve \"Batı\" bir düşünce, yaşam tarzı ya da siyaset anlamı taşıdığında büyük harfle başlar.",
+    "explanation": "Batı medeniyeti, Doğu kültürü gibi sözlerde \"Doğu\" ve \"Batı\" bir yönü değil, bir dünya görüşünü ya da yaşam tarzını anlatır; bu yüzden büyük harfle başlar.",
+    "examples": [
+      "{Batı|C12} medeniyeti",
+      "{Doğu|C12} mistisizmi",
+      "Tanzimat yazarları {Batı|C12}'yı yakından tanımak istedi."
+    ],
+    "pitfall": {
+      "text": "Yön bildirdiklerinde küçük harfle başlar.",
+      "examples": [
+        "Bursa'nın [doğusu|C12] dağlıktır.",
+        "Rüzgâr [batıdan|C12] esiyor."
+      ]
+    },
+    "confusers": ["C13", "C11", "C25"]
+  },
+  {
+    "id": "C13", "unit": 4, "level": "temel",
+    "short": "Yer adı",
+    "title": "Kıta, bölge, il, ilçe, köy ve semt adları büyük harfle başlar.",
+    "explanation": "Asya, İç Anadolu, Ankara, Ürgüp, Kızılay gibi yer adları büyük harfle başlar. Yer adı birden fazla kelimeyse her kelimesi büyük başlar.",
+    "examples": [
+      "{Afrika|C13}, {Asya|C13}",
+      "{İç Anadolu|C13}, {Güneydoğu Anadolu|C13}",
+      "{İstanbul|C13}, {Taşkent|C13}",
+      "{Ürgüp|C13}, {Akçaköy|C13}, {Kızılay|C13}"
+    ],
+    "confusers": ["C14", "C15", "C8"]
+  },
+  {
+    "id": "C14", "unit": 4, "level": "temel",
+    "short": "Dağ, göl, deniz adı",
+    "title": "Yer adlarında tür bildiren ikinci kelime de (deniz, nehir, göl, dağ, boğaz...) büyük harfle başlar.",
+    "explanation": "Ağrı Dağı, Van Gölü, Fırat Nehri, Ege Denizi, Çanakkale Boğazı gibi adlarda \"dağ, göl, nehir, deniz, boğaz\" kelimesi adın parçasıdır ve büyük harfle başlar.",
+    "examples": [
+      "Ağrı {Dağı|C14}",
+      "Van {Gölü|C14}",
+      "Fırat {Nehri|C14}",
+      "Ege {Denizi|C14}",
+      "Çanakkale {Boğazı|C14}"
+    ],
+    "pitfall": {
+      "text": "Özel adın parçası olmayan \"il, ilçe, belde, köy\" gibi sözler küçük harfle başlar.",
+      "examples": [
+        "Konya [ili|C14]",
+        "Etimesgut [ilçesi|C14]",
+        "Taflan [köyü|C14]",
+        "Uzungöl [beldesi|C14]"
+      ]
+    },
+    "confusers": ["C13", "C15", "C16"]
+  },
+  {
+    "id": "C15", "unit": 4, "level": "temel",
+    "short": "Mahalle, cadde, sokak adı",
+    "title": "Mahalle, meydan, bulvar, cadde ve sokak adlarında bu kelimeler de büyük harfle başlar.",
+    "explanation": "Bahçelievler Mahallesi, Karaköy Meydanı, Nene Hatun Caddesi gibi adlarda \"mahalle, meydan, bulvar, cadde, sokak\" kelimeleri adın parçasıdır ve büyük harfle başlar.",
+    "examples": [
+      "Bahçelievler {Mahallesi|C15}",
+      "Karaköy {Meydanı|C15}",
+      "Gazi Mustafa Kemal {Bulvarı|C15}",
+      "Nene Hatun {Caddesi|C15}",
+      "İnkılap {Sokağı|C15}"
+    ],
+    "confusers": ["C14", "C16", "C13"]
+  },
+  {
+    "id": "C16", "unit": 4, "level": "temel",
+    "short": "Yapı adı",
+    "title": "Saray, köşk, han, kale, köprü, kule, anıt gibi yapıların adlarındaki bütün kelimeler büyük harfle başlar.",
+    "explanation": "Dolmabahçe Sarayı, Galata Köprüsü, Ankara Kalesi gibi yapı adlarının her kelimesi büyük harfle başlar.",
+    "examples": [
+      "{Dolmabahçe Sarayı|C16}",
+      "{Çankaya Köşkü|C16}",
+      "{Galata Köprüsü|C16}",
+      "{Ankara Kalesi|C16}",
+      "{Beyazıt Kulesi|C16}"
+    ],
+    "confusers": ["C15", "C18", "C14"]
+  },
+  {
+    "id": "C17", "unit": 4, "level": "ileri",
+    "short": "Kısaltılmış yer adı",
+    "title": "Yer adı kısaltılarak söylendiğinde kısa adın ilk harfi de büyük yazılır.",
+    "explanation": "İstanbul Boğazı yerine yalnızca \"Boğaz\", Çankaya Köşkü yerine \"Köşk\" dendiğinde bu kısa söyleyiş de özel ad sayılır ve büyük harfle başlar.",
+    "examples": [
+      "{Boğaz|C17}'da vapurla gezdik.",
+      "Heyet {Köşk|C17}'e davet edildi.",
+      "{Hisar|C17}'dan denizi seyrettik."
+    ],
+    "confusers": ["C14", "C16", "C13"]
+  },
+
+  {
+    "id": "C18", "unit": 5, "level": "temel",
+    "short": "Kurum ve kuruluş adı",
+    "title": "Kurum, kuruluş ve kurul adlarının her kelimesi büyük harfle başlar.",
+    "explanation": "Türk Dil Kurumu, Türkiye Büyük Millet Meclisi, Millî Kütüphane, Çankaya Lisesi gibi kurum adlarının her kelimesi büyük harfle başlar.",
+    "examples": [
+      "{Türk Dil Kurumu|C18}",
+      "{Türkiye Büyük Millet Meclisi|C18}",
+      "{Millî Kütüphane|C18}",
+      "{Çocuk Esirgeme Kurumu|C18}",
+      "{Çankaya Lisesi|C18}"
+    ],
+    "pitfall": {
+      "text": "Özel adların içindeki \"ve, ile, ya, veya, yahut, ki, da, de\" ve \"mı, mi, mu, mü\" küçük yazılır.",
+      "examples": ["{Dil ve Tarih-Coğrafya Fakültesi|C18}", "{Atatürk Kültür, Dil ve Tarih Yüksek Kurumu|C18}"]
+    },
+    "confusers": ["C20", "C16", "C19"]
+  },
+  {
+    "id": "C19", "unit": 5, "level": "temel",
+    "short": "Kanun ve yönetmelik adı",
+    "title": "Kanun, tüzük, yönetmelik, yönerge ve genelge adlarının her kelimesi büyük harfle başlar.",
+    "explanation": "Türk Medeni Kanunu, Türk Bayrağı Tüzüğü gibi belge adlarının her kelimesi büyük harfle başlar. Amasya Genelgesi gibi tarihî genelgeler de böyledir.",
+    "examples": [
+      "{Türk Medeni Kanunu|C19}",
+      "{Türk Bayrağı Tüzüğü|C19}",
+      "{Amasya Genelgesi|C19}"
+    ],
+    "confusers": ["C20", "C18", "C24"]
+  },
+  {
+    "id": "C20", "unit": 5, "level": "ileri",
+    "short": "Tek başına kurum, belge sözü",
+    "title": "Kurum, bakanlık, üniversite, kanun, yönetmelik gibi sözler tek başına kullanıldığında da belli bir kurum ya da belge kastediliyorsa büyük harfle başlar.",
+    "explanation": "\"2876 sayılı Kanun\" ya da \"Yönetmelik'in 4. maddesi\" derken belli bir kanunu, belli bir yönetmeliği kastediyoruz; bu yüzden tek kelime olsa da büyük harfle başlar.",
+    "examples": [
+      "2876 sayılı {Kanun|C20} yeniden gözden geçiriliyor.",
+      "Bu karar {Yönetmelik|C20}'in 4. maddesine aykırıdır."
+    ],
+    "pitfall": {
+      "text": "Belli bir kurum ya da belge kastedilmiyorsa küçük yazılır.",
+      "examples": ["Bu konuda yeni bir [kanun|C20] çıkarılması gerekiyor."]
+    },
+    "confusers": ["C18", "C19", "C3"]
+  },
+  {
+    "id": "C21", "unit": 5, "level": "temel",
+    "short": "Kitap, gazete, eser adı",
+    "title": "Kitap, dergi, gazete ve sanat eserlerinin adlarındaki her kelime büyük harfle başlar.",
+    "explanation": "Safahat, Çalıkuşu, Kendi Gök Kubbemiz gibi kitap adları; Türk Dili gibi dergi adları; Resmî Gazete gibi gazete adları ve tablo, şarkı, marş adları büyük harfle başlar.",
+    "examples": [
+      "{Safahat|C21}, {Çalıkuşu|C21}, {Kendi Gök Kubbemiz|C21}",
+      "{Türk Dili|C21}, {Varlık|C21}",
+      "{Resmî Gazete|C21}",
+      "{Kaplumbağa Terbiyecisi|C21}",
+      "{Onuncu Yıl Marşı|C21}"
+    ],
+    "pitfall": {
+      "text": "Adın parçası olmayan \"gazete, dergi, tablo, kitap\" gibi sözler küçük yazılır. Adın içindeki \"ve, ile, ya, veya, yahut, ki, da, de\" ile \"mı, mi, mu, mü\" de küçük yazılır.",
+      "examples": [
+        "Milliyet [gazetesi|C21]",
+        "Türk Dili [dergisi|C21]",
+        "Halı Dokuyan Kızlar [tablosu|C21]",
+        "{Suç ve Ceza|C21}",
+        "{Leyla ile Mecnun|C21}",
+        "{Mai ve Siyah|C21}"
+      ]
+    },
+    "confusers": ["C18", "C23", "C24"]
+  },
+  {
+    "id": "C23", "unit": 5, "level": "ileri",
+    "short": "Toplantı adı",
+    "title": "Kurultay, bilgi şöleni, çalıştay, açık oturum gibi toplantıların adlarındaki her kelime büyük harfle başlar.",
+    "explanation": "Belli bir toplantının adı bir özel addır; her kelimesi büyük harfle başlar.",
+    "examples": [
+      "{Uluslararası Türk Dili Kurultayı|C23}",
+      "{Karamanlı Türkçesi Araştırmaları Çalıştayı|C23}"
+    ],
+    "confusers": ["C18", "C22", "C21"]
+  },
+
+  {
+    "id": "C22", "unit": 6, "level": "temel",
+    "short": "Bayram ve özel gün",
+    "title": "Ulusal, resmî ve dinî bayramların, anma ve kutlama günlerinin adları büyük harfle başlar.",
+    "explanation": "Cumhuriyet Bayramı, Ramazan Bayramı, Öğretmenler Günü, Anneler Günü gibi adların her kelimesi büyük harfle başlar.",
+    "examples": [
+      "{Cumhuriyet Bayramı|C22}",
+      "{Ramazan Bayramı|C22}",
+      "{Öğretmenler Günü|C22}",
+      "{Anneler Günü|C22}",
+      "{Hıdırellez|C22}"
+    ],
+    "pitfall": {
+      "text": "\"bayram, gün\" kelimeleri bir bayramın ya da özel günün adının parçası değilse küçük yazılır.",
+      "examples": ["Bu [bayramda|C22] dedemlere gideceğiz."]
+    },
+    "confusers": ["C24", "Ç", "C23"]
+  },
+  {
+    "id": "C24", "unit": 6, "level": "temel",
+    "short": "Tarihî olay ve dönem",
+    "title": "Tarihî olay, çağ ve dönem adları büyük harfle başlar.",
+    "explanation": "Kurtuluş Savaşı, Millî Mücadele, Lale Devri, İlk Çağ, Tanzimat Dönemi gibi adların her kelimesi büyük harfle başlar.",
+    "examples": [
+      "{Kurtuluş Savaşı|C24}",
+      "{Millî Mücadele|C24}",
+      "{Lale Devri|C24}",
+      "{Cilalı Taş Devri|C24}",
+      "{Tanzimat Dönemi|C24}"
+    ],
+    "confusers": ["C22", "C19", "Ç"]
+  },
+  {
+    "id": "Ç", "unit": 6, "level": "temel",
+    "short": "Belirli tarihteki ay, gün",
+    "title": "Belirli bir tarihi bildiren ay ve gün adları büyük harfle başlar.",
+    "explanation": "Bir tarihi gün, ay (ve yıl) ile tam olarak verdiğimizde ay ve gün adları büyük harfle başlar: 29 Ekim 1923, 29 Mayıs 1453 Salı.",
+    "examples": [
+      "Cumhuriyet 29 {Ekim|Ç} 1923'te ilan edildi.",
+      "İstanbul 29 {Mayıs|Ç} 1453 {Salı|Ç} günü fethedildi.",
+      "Festival 25 {Haziran|Ç}'da başlayacak."
+    ],
+    "pitfall": {
+      "text": "Belirli bir tarih bildirmeyen ay ve gün adları küçük harfle başlar.",
+      "examples": [
+        "Okullar genellikle [eylülde|Ç] açılır.",
+        "Her [perşembe|Ç] yüzmeye gideriz.",
+        "Bu yıl [şubat|Ç] çok soğuk geçti."
+      ]
+    },
+    "confusers": ["C22", "C24", "A5"]
+  },
+
+  {
+    "id": "C25", "unit": 7, "level": "temel",
+    "short": "Özel addan türeyen kelime",
+    "title": "Özel adlardan türetilen kelimeler büyük harfle başlar.",
+    "explanation": "Bir özel ada ek getirilerek yapılan kelimeler de büyük harfle başlar: Türklük, Avrupalı, Konyalı, Türkçülük.",
+    "examples": [
+      "{Türklük|C25}, {Türkçülük|C25}",
+      "{Avrupalı|C25}, {Asyalılık|C25}",
+      "{Konyalı|C25}, {Bursalı|C25}"
+    ],
+    "pitfall": {
+      "text": "Şunlar küçük harfle başlar: özel addan gelip yeni bir anlam kazanan kelimeler (hicaz, amper, donkişotluk), para birimleri (lira, dolar, avro), müzik makamı ve türü adları (hicazkâr, türkü). Özel adın yerine kullanılan \"o\" zamiri de büyük yazılmaz.",
+      "examples": [
+        "Bu şarkı [hicaz|C25] makamında.",
+        "Kitap yirmi [lira|C25].",
+        "Bu kadar [donkişotluk|C25] yapma.",
+        "Atatürk'ü çok severiz; [o|C25] bizim önderimizdir."
+      ]
+    },
+    "confusers": ["C26", "C7", "C6"]
+  },
+  {
+    "id": "C26", "unit": 7, "level": "temel",
+    "short": "Özel adla kurulan birleşik kelime",
+    "title": "Yer, millet ve kişi adlarıyla kurulan birleşik kelimelerde yalnızca özel ad büyük harfle başlar.",
+    "explanation": "Antep fıstığı, Van kedisi, İngiliz anahtarı gibi birleşik kelimelerde özel ad (Antep, Van, İngiliz) büyük, tür bildiren kelime (fıstık, kedi, anahtar) küçük yazılır.",
+    "examples": [
+      "{Antep|C26} [fıstığı|C26]",
+      "{Van|C26} [kedisi|C26]",
+      "{İngiliz|C26} [anahtarı|C26]",
+      "{Hindistan|C26} [cevizi|C26]",
+      "{Maraş|C26} [dondurması|C26]"
+    ],
+    "confusers": ["C25", "C14", "C5"]
+  },
+  {
+    "id": "D", "unit": 7, "level": "ileri", "cardOnly": true,
+    "short": "Tabela ve levha",
+    "title": "Tabela ve levhalardaki yazılarda kelimeler büyük harfle başlar.",
+    "explanation": "Kapılarda, duraklarda, binalarda gördüğümüz tabela ve levha yazılarındaki kelimeler büyük harfle başlar.",
+    "examples": [
+      "{Giriş|D}",
+      "{Çıkış|D}",
+      "{Vezne|D}",
+      "{Otobüs Durağı|D}",
+      "3. {Kat|D}"
+    ],
+    "confusers": ["E", "F", "A1"]
+  },
+  {
+    "id": "E", "unit": 7, "level": "ileri", "cardOnly": true,
+    "short": "Ana başlık ve alt başlık",
+    "title": "Kitap, bildiri, makale gibi yazılarda ana başlıktaki kelimelerin tamamı, alt başlıklardaki kelimelerin yalnızca ilk harfleri büyük yazılır.",
+    "explanation": "Ana başlık bütünüyle büyük harflerle yazılır. Alt başlıklarda ise her kelimenin yalnızca ilk harfi büyüktür.",
+    "examples": [
+      "BÜYÜK HARFLERİN KULLANILDIĞI YERLER",
+      "{Özel Adlar|E}"
+    ],
+    "confusers": ["D", "F", "C21"]
+  },
+  {
+    "id": "F", "unit": 7, "level": "ileri", "cardOnly": true,
+    "short": "Resim altı yazısı",
+    "title": "Kitap ve dergilerde resim, çizelge, tablo altındaki açıklayıcı yazılar büyük harfle başlar.",
+    "explanation": "Bir resmin ya da tablonun altındaki açıklama büyük harfle başlar. Açıklama cümle değilse sonuna nokta konmaz.",
+    "examples": [
+      "Resim 2: {Peri|F} bacalarından bir görünüm",
+      "Tablo 1: {Sınıfların|F} kitap okuma süreleri"
+    ],
+    "confusers": ["D", "E", "A1"]
+  }
+]

@@ -1,0 +1,9 @@
+[
+  { "n": 1, "title": "Cümle ve dize başı", "subtitle": "Cümle başı, alıntılar, iki nokta, dizeler, hitaplar" },
+  { "n": 2, "title": "Kişiler", "subtitle": "Adlar, unvanlar, lakaplar, hayvan adları" },
+  { "n": 3, "title": "Millet, dil, devlet, din", "subtitle": "Türk, Türkçe, Türkiye Cumhuriyeti, Müslüman" },
+  { "n": 4, "title": "Yerler ve gök cisimleri", "subtitle": "Yer adları, dağlar, göller, sokaklar, yapılar, gezegenler" },
+  { "n": 5, "title": "Kurumlar, belgeler, eserler", "subtitle": "Kurumlar, kanunlar, kitaplar, gazeteler" },
+  { "n": 6, "title": "Zaman", "subtitle": "Tarihler, bayramlar, tarihî olaylar ve dönemler" },
+  { "n": 7, "title": "Türemiş ve birleşik kelimeler", "subtitle": "Konyalı, Van kedisi, lira; tabela, başlık, resim altı" }
+]
