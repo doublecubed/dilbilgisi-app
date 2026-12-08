@@ -29,6 +29,10 @@ A React 19 + Vite + TypeScript web app where 8th graders in Turkey practise LGS 
 - Commit after each completed milestone (the user's instruction, 2026-12-09).
 - On Windows, run `vite build` from `C:\…`, not `c:\…` (a path-casing quirk can break Vite's HTML step).
 
+## Deployment
+
+GitHub Pages, from `.github/workflows/deploy.yml` on every push to `main` (repo Settings → Pages → Source: GitHub Actions): tests, a build with `BASE_PATH=/<repo>/`, and `404.html` = `index.html` so deep links work. Site: https://doublecubed.github.io/dilbilgisi-app/. All in-app links must go through the router (it carries the base path); never hard-code `/…` URLs in `href`s. Testing a `BASE_PATH` build from Git Bash needs `MSYS_NO_PATHCONV=1`, or Git Bash rewrites the path.
+
 ## Commands
 
 ```
